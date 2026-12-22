@@ -5,7 +5,7 @@
       "source": { "source": "github", "repo": "dotnet/skills" }
     },
     "caveman": {
-      "source": { "source": "github", "repo": "JuliusBrussee/caveman" }
+      "source": { "source": "github", "repo": "boazcstrike/caveman" }
     },
     "openai-codex": {
       "source": { "source": "github", "repo": "openai/codex-plugin-cc" }
