@@ -29,8 +29,8 @@ actual state of the checkout:
 5. Read the active plan document in `docs/plans/` if one exists, and record which
    tasks are ticked and which are not.
 
-Use the `codebase-memory-mcp` graph for any code discovery needed to describe
-the change accurately. Do not spawn an Explore agent.
+Use Grep, Glob, and targeted Read for any code discovery needed to describe the
+change accurately. Do not spawn an Explore agent.
 
 ## Write the document
 

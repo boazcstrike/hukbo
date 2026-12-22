@@ -425,35 +425,11 @@ sources. The rules in `docs/research/HISTORICAL_1500s_WEAPONS.md` are binding:
 
 ## 8. Tooling
 
-Code discovery: use the `codebase-memory-mcp` graph before Grep/Glob. Do not
-spawn Explore agents for code research in this repo.
+Code discovery: use Grep, Glob, and targeted Read. Do not spawn Explore agents
+for code research in this repo.
 
-The `codebase-memory-mcp` graph for this repository is the project named
-**`hukbo-main`**. Pass that name to `search_graph`, `query_graph`, `trace_path`,
-`get_code_snippet`, and `get_architecture`. Do not use `hukbo` — that project's
-database is corrupt and locked, and every attempt to re-index over it kills the
-indexing worker. It is scheduled for deletion once no server process holds its
-file handle.
-
-Re-index through the CLI, never through the MCP tool. The MCP-hosted worker
-crashes on this repository; the same operation succeeds as a separate process:
-
-```powershell
-& "$HOME/.local/bin/codebase-memory-mcp.exe" cli index_repository `
-  '{"repo_path":"C:/Users/boazs/webdev/autonomous-arena","name":"hukbo-main","mode":"full"}'
-```
-
-The indexer skips `.claude/`, `.git/`, `artifacts/`, `tools/mix-output/`, and
-every `bin/` and `obj/` on its own, so the four live worktrees under
-`.claude/worktrees/` never pollute the root index. A worktree that needs its own
-graph gets indexed as its own project, keyed by branch. Do not enable
-`persistence`; the `.codebase-memory/graph.db.zst` artifact it writes is a
-stale partial from an earlier crashed run and is not a trustworthy bootstrap.
-
-`codebase-memory-mcp` is the repository's code-discovery tool. Use
-`search_graph` for symbols and concepts, `trace_path` for call chains,
-`get_code_snippet` for targeted implementations, `query_graph` for Cypher, and
-`get_architecture` for Leiden cluster detection.
+No code-graph server is installed. `tokensave` and `codebase-memory-mcp` are both
+gone, so do not plan around either one or name them in a sub-agent prompt.
 
 Project-local skills in `.claude/skills/` — prefer these over generic advice:
 
@@ -475,7 +451,6 @@ Plugins that earn their keep here (see `.claude/settings.json`):
 | `dotnet-msbuild` | Binlog failure analysis for `Directory.Build.props`, central package management, `.slnx`, MonoGame content builder |
 | `dotnet-test` | Test quality, gap and coverage analysis. Coverage needs a provider the repo does not have yet — adding one is a reviewed dependency change with lock-file regeneration |
 | `context7` | MonoGame 3.8.5, .NET 10, xunit API facts — check docs, do not answer from memory |
-| `code-review` | `/code-review` on a diff before integrating |
 | `codex` | Second opinion on a determinism bug or a stuck investigation |
 | `caveman` | **Required** on every agent-to-agent prompt. **Never** on repository files |
 | `ui-ux-pro-max` | HUD, theme, and inspector layout work in `Hukbo.Client/UI` |
@@ -483,7 +458,7 @@ Plugins that earn their keep here (see `.claude/settings.json`):
 
 Off for this repo: `vercel`, `sentry`, `atlassian`, `php-lsp`,
 `frontend-design` — no web app, no hosted service, no PHP. There is no C#/.NET
-language-server plugin installed; `context7` plus the graph tools cover it.
+language-server plugin installed; `context7` plus Grep and Read cover it.
 
 Skills worth reaching for: `game-feel` (hit stop, screen shake — must stay
 presentation-only), `game-ui-ux` (HUD anchoring, controller focus),
@@ -588,7 +563,7 @@ Rules that bind this pipeline:
   writes files. If a research agent proposes an edit, that proposal becomes a
   task in the plan, not an edit.
 - **Never spawn an Explore agent for code research in this repository.** Code
-  discovery goes through the `codebase-memory-mcp` graph, as section 8
+  discovery goes through Grep, Glob, and targeted Read, as section 8
   requires. That rule applies inside the orchestration
   pipeline exactly as it applies outside it, and it applies to the prompts you
   hand to sub-agents.
@@ -619,5 +594,5 @@ The full agent roster, the model each one runs on, and which ones are allowed
 to write live in the user-level `~/.claude/rules/agents.md`. The `/flow:*`
 slash commands run a general version of this pipeline and suit work in other
 repositories; inside Hukbo they do not know about worktree isolation, the
-`codebase-memory-mcp` discovery rule, or the canonical gate, so `hukbo-orchestrate`
+no-Explore discovery rule, or the canonical gate, so `hukbo-orchestrate`
 takes precedence here.

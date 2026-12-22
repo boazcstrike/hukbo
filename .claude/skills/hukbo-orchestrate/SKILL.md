@@ -23,7 +23,7 @@ Developer agents
 Two things happen before any agent is spawned.
 
 **Decide whether the work needs the pipeline at all.** A typo, a comment, a
-one-line constant, or a question answerable from the code graph does not. Run
+one-line constant, or a question answerable from a quick search does not. Run
 those inline. The pipeline costs several agents and a review pass; spending that
 on a two-line change is waste, not rigor.
 
@@ -54,8 +54,8 @@ Rules that bind this stage:
 
 - **Read-only.** A research agent that wants a file changed returns a proposed
   task, not an edit.
-- **No Explore agents for code research.** Code discovery goes through the
-  `codebase-memory-mcp` graph. This applies to the
+- **No Explore agents for code research.** Code discovery goes through
+  Grep, Glob, and targeted Read. This applies to the
   prompts you write for sub-agents exactly as it applies to your own work.
 - Historical claims come back labelled **Documented**, **Documented, form
   uncertain**, or **Provisional reconstruction** — never unlabelled.
