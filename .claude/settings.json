@@ -24,15 +24,11 @@
     "dotnet-msbuild@dotnet-agent-skills": true,
     "dotnet-test@dotnet-agent-skills": true,
     "context7@claude-plugins-official": true,
-    "code-review@claude-plugins-official": true,
     "codex@openai-codex": true,
     "caveman@caveman": true,
     "ui-ux-pro-max@ui-ux-pro-max-skill": false,
     "last30days@last30days-skill": true,
-    "vercel@claude-plugins-official": false,
     "sentry@claude-plugins-official": false,
-    "atlassian@claude-plugins-official": false,
-    "php-lsp@claude-plugins-official": false,
-    "frontend-design@claude-plugins-official": false
+    "atlassian@claude-plugins-official": false
   }
 }
