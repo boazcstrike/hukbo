@@ -425,10 +425,8 @@ sources. The rules in `docs/research/HISTORICAL_1500s_WEAPONS.md` are binding:
 
 ## 8. Tooling
 
-Code discovery: use the `tokensave` MCP tools (`tokensave_context`,
-`tokensave_search`, `tokensave_callers`, `tokensave_impact`) and the
-codebase-memory graph before Grep/Glob. Do not spawn Explore agents for code
-research in this repo.
+Code discovery: use the `codebase-memory-mcp` graph before Grep/Glob. Do not
+spawn Explore agents for code research in this repo.
 
 The `codebase-memory-mcp` graph for this repository is the project named
 **`hukbo-main`**. Pass that name to `search_graph`, `query_graph`, `trace_path`,
@@ -452,11 +450,10 @@ graph gets indexed as its own project, keyed by branch. Do not enable
 `persistence`; the `.codebase-memory/graph.db.zst` artifact it writes is a
 stale partial from an earlier crashed run and is not a trustworthy bootstrap.
 
-Two graph servers are installed and both work. `tokensave` stays the default —
-it is the one the user-level rules mandate, it is git-aware, and it carries the
-edit and metrics tools. Reach for `codebase-memory-mcp` when you specifically
-want Cypher through `query_graph`, call-chain tracing through `trace_path`, or
-Leiden cluster detection through `get_architecture`.
+`codebase-memory-mcp` is the repository's code-discovery tool. Use
+`search_graph` for symbols and concepts, `trace_path` for call chains,
+`get_code_snippet` for targeted implementations, `query_graph` for Cypher, and
+`get_architecture` for Leiden cluster detection.
 
 Project-local skills in `.claude/skills/` — prefer these over generic advice:
 
@@ -591,8 +588,8 @@ Rules that bind this pipeline:
   writes files. If a research agent proposes an edit, that proposal becomes a
   task in the plan, not an edit.
 - **Never spawn an Explore agent for code research in this repository.** Code
-  discovery goes through the `tokensave` MCP tools and the codebase-memory
-  graph, as section 8 requires. That rule applies inside the orchestration
+  discovery goes through the `codebase-memory-mcp` graph, as section 8
+  requires. That rule applies inside the orchestration
   pipeline exactly as it applies outside it, and it applies to the prompts you
   hand to sub-agents.
 - **Every agent prompt names its evidence and its return format.** State the
@@ -622,5 +619,5 @@ The full agent roster, the model each one runs on, and which ones are allowed
 to write live in the user-level `~/.claude/rules/agents.md`. The `/flow:*`
 slash commands run a general version of this pipeline and suit work in other
 repositories; inside Hukbo they do not know about worktree isolation, the
-`tokensave`-only discovery rule, or the canonical gate, so `hukbo-orchestrate`
+`codebase-memory-mcp` discovery rule, or the canonical gate, so `hukbo-orchestrate`
 takes precedence here.

@@ -55,7 +55,7 @@ Rules that bind this stage:
 - **Read-only.** A research agent that wants a file changed returns a proposed
   task, not an edit.
 - **No Explore agents for code research.** Code discovery goes through the
-  `tokensave` MCP tools and the codebase-memory graph. This applies to the
+  `codebase-memory-mcp` graph. This applies to the
   prompts you write for sub-agents exactly as it applies to your own work.
 - Historical claims come back labelled **Documented**, **Documented, form
   uncertain**, or **Provisional reconstruction** — never unlabelled.
